@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { evaluateAuth, AUTH_COOKIE } from '@/lib/auth';
 import { env } from '@/lib/env';
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const result = evaluateAuth(
     {
       cookie: req.cookies.get(AUTH_COOKIE)?.value ?? null,
