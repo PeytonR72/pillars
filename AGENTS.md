@@ -145,5 +145,9 @@ trusts the Windows cert store. **Vercel is unaffected** (no interception there).
 
 - Pure logic in `src/lib` is **TDD** — write/extend the Vitest test, then the code. I/O layers
   (queries, actions, pages) are verified via build + manual run, not unit-tested.
-- Match the existing dark-UI style (`bg-neutral-950`, emerald accents) and the file layout above.
+- Match the **"Luminous Bento"** design system in `globals.css`: dark canvas + `.app-bg` (aura +
+  grain), `.glass` / `.tile` surfaces, screen-blended per-pillar glow driven by `--a`/`--b` from
+  `src/lib/pillar-hues.ts` (`hueFor(position)`), `.btn-primary` / `.btn-ghost` / `.field`, `.rise`
+  entrance stagger. Type: **Bricolage Grotesque** display (`font-display`) + Geist body. Don't
+  reintroduce `bg-neutral-*` / emerald — that was the retired v1 look.
 - After changes, the bar to clear is: `npx tsc --noEmit` clean, `npm test` green, `npm run build` ok.

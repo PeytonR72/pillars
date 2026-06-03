@@ -17,7 +17,7 @@ export default async function CheckinPage() {
   for (const r of todays) existing[r.pillarId] = { score: r.score, note: r.note };
 
   return (
-    <main className="min-h-screen bg-neutral-950 text-neutral-100 p-6">
+    <main className="grid min-h-dvh place-items-center px-5 py-10">
       <CheckinWizard pillars={pillars} existing={existing} />
     </main>
   );
