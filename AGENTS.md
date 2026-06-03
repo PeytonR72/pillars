@@ -129,9 +129,17 @@ curl -X POST http://localhost:3000/api/report/generate \
   -H "Authorization: Bearer $CRON_SECRET"   # add ?force=1 to overwrite an existing week
 ```
 
+**Local TLS gotcha (corporate proxy / antivirus):** if Supabase calls fail with
+`TypeError: fetch failed` → `UNABLE_TO_VERIFY_LEAF_SIGNATURE`, a TLS-inspecting proxy/AV is
+presenting a cert Node doesn't trust (the browser trusts it via the Windows store). The
+`dev`/`start`/`seed`/`db:check` scripts run Node with `--use-system-ca` (via `cross-env`) so it
+trusts the Windows cert store. **Vercel is unaffected** (no interception there). Diagnose with
+`npm run db:check` — a read-only probe (`scripts/check-db.ts`) that prints the real error.
+
 ## Commands
 
-`npm run dev` · `npm run build` · `npm test` · `npm run test:watch` · `npm run seed` · `npm run lint`
+`npm run dev` · `npm run build` · `npm test` · `npm run test:watch` · `npm run seed` ·
+`npm run db:check` · `npm run lint`
 
 ## Conventions for changes
 
