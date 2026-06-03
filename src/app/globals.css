@@ -142,6 +142,63 @@ body {
   border-radius: 999px;
 }
 
+/* ---- solid gradient slab (dashboard pillar cards) ---- */
+.slab {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.4) inset,
+    0 18px 50px -22px rgba(0, 0, 0, 0.85);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease,
+    filter 0.35s ease;
+}
+/* glassy top-left sheen */
+.slab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), transparent 42%);
+  mix-blend-mode: soft-light;
+}
+/* bottom depth + faint grain */
+.slab::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 82% at 50% 122%, rgba(0, 0, 0, 0.34), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-blend-mode: multiply, overlay;
+  opacity: 0.9;
+  mix-blend-mode: multiply;
+}
+.slab > * {
+  position: relative;
+  z-index: 1;
+}
+.slab:hover {
+  transform: translateY(-3px);
+  filter: saturate(1.05) brightness(1.03);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 28px 64px -22px rgba(0, 0, 0, 0.92);
+}
+
+/* dark frosted chip for use ON bright slabs */
+.chip-dark {
+  background: rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
 /* primary call-to-action: warm luminous pill that glows */
 .btn-primary {
   background: linear-gradient(118deg, #ffc89a 0%, #ff8ec0 48%, #b692ff 100%);
